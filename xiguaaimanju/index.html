@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西瓜ai漫剧_AI动态漫画制作平台_漫剧配音智能生成</title>
+<meta name="description" content="西瓜ai漫剧是面向创作者的一站式AI漫剧平台，支持动态漫画分镜、智能配音、角色口型同步与批量成片，让漫剧制作从脚本到发布只需几分钟。">
+<meta name="keywords" content="西瓜ai漫剧,AI漫剧,动态漫画制作,漫剧配音,AI分镜,智能成片">
+<meta name="author" content="西瓜ai漫剧">
+<link rel="canonical" href="https://www.xigua-ai-manju.com/">
+<meta property="og:title" content="西瓜ai漫剧_AI动态漫画制作平台_漫剧配音智能生成">
+<meta property="og:description" content="西瓜ai漫剧：AI驱动的一站式动态漫画生产平台，分镜、配音、口型、成片全流程自动化。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "西瓜ai漫剧",
+  "alternateName": "西瓜 AI 漫剧平台",
+  "url": "https://www.xigua-ai-manju.com/",
+  "description": "西瓜ai漫剧是面向创作者的一站式AI漫剧平台，提供动态漫分镜、智能配音、角色口型同步、批量成片等能力。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "西瓜ai漫剧",
+    "url": "https://www.xigua-ai-manju.com/"
+  }
+}
+</script>
+<style>
+:root{
+  --main:#e5484d;
+  --main-dark:#c2323a;
+  --main-soft:#fdeceb;
+  --accent:#2f6f6a;
+  --ink:#1f2328;
+  --ink-2:#4a5259;
+  --ink-3:#7b858d;
+  --line:#e6e9ec;
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(31,35,40,.08);
+  --shadow-lg:0 14px 40px rgba(31,35,40,.14);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+ul{margin:0;padding:0;list-style:none;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+.wrap{width:92%;max-width:1180px;margin:0 auto;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(160%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px;}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.18rem;letter-spacing:.02em;}
+.logo .dot{
+  width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#ff8b8f,var(--main) 60%,var(--main-dark));
+  position:relative;flex:none;
+  box-shadow:0 4px 12px rgba(229,72,77,.35);
+}
+.logo .dot::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff2f2;}
+.logo span{color:var(--main);}
+.nav-links{display:flex;align-items:center;gap:1.6rem;}
+.nav-links a{
+  font-size:.95rem;color:var(--ink-2);padding:.35rem 0;position:relative;
+  transition:color .2s ease;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+  background:var(--main);transition:width .25s ease;border-radius:2px;
+}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--main);outline:none;}
+.nav-links a:hover::after,.nav-links a:focus-visible::after{width:100%;}
+.nav-cta{
+  background:linear-gradient(135deg,var(--main),var(--main-dark));
+  color:#fff;border:none;border-radius:999px;
+  padding:.55rem 1.2rem;font-size:.9rem;font-weight:600;
+  box-shadow:0 6px 16px rgba(229,72,77,.32);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(229,72,77,.42);}
+.nav-cta:focus-visible{outline:3px solid #ffc9cb;outline-offset:2px;}
+.nav-toggle{
+  display:none;background:transparent;border:1px solid var(--line);
+  border-radius:10px;width:44px;height:44px;padding:0;
+  align-items:center;justify-content:center;
+}
+.nav-toggle span{
+  display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;
+  position:relative;transition:background .2s;
+}
+.nav-toggle span::before,.nav-toggle span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);
+  border-radius:2px;transition:transform .25s ease;
+}
+.nav-toggle span::before{top:-6px;}
+.nav-toggle span::after{top:6px;}
+.nav-toggle[aria-expanded="true"] span{background:transparent;}
+.nav-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg);}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 12% -10%,rgba(229,72,77,.16),transparent 60%),
+    radial-gradient(700px 380px at 88% 0%,rgba(47,111,106,.14),transparent 62%),
+    linear-gradient(180deg,#ffffff 0%,#f7f8fa 100%);
+  padding:clamp(2.6rem,7vw,5rem) 0 clamp(2.4rem,6vw,4rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,4vw,3rem);align-items:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--main-soft);color:var(--main-dark);
+  font-size:.82rem;font-weight:600;padding:.32rem .85rem;border-radius:999px;
+  border:1px solid #fad3d4;margin-bottom:1rem;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--main);display:inline-block;}
+.hero h1{
+  font-size:clamp(1.85rem,4.6vw,3.05rem);
+  letter-spacing:-.01em;
+  margin-bottom:.7rem;
+}
+.hero h1 em{font-style:normal;color:var(--main);}
+.hero p.lead{
+  color:var(--ink-2);font-size:clamp(1rem,1.6vw,1.12rem);max-width:38em;margin:0 0 1.5rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border-radius:999px;padding:.72rem 1.5rem;font-size:.95rem;font-weight:600;
+  border:1px solid transparent;transition:all .22s ease;
+}
+.btn-primary{background:linear-gradient(135deg,var(--main),var(--main-dark));color:#fff;box-shadow:0 8px 20px rgba(229,72,77,.3);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(229,72,77,.4);}
+.btn-ghost{background:#fff;color:var(--main-dark);border-color:#f3c3c5;}
+.btn-ghost:hover{background:var(--main-soft);}
+.btn:focus-visible{outline:3px solid #ffc9cb;outline-offset:2px;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;border-top:1px dashed var(--line);padding-top:1.2rem;}
+.hero-stats div strong{display:block;font-size:1.35rem;color:var(--ink);}
+.hero-stats div span{font-size:.82rem;color:var(--ink-3);}
+.hero-figure{
+  position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);
+  background:#fff;border:1px solid var(--line);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+.fig-badge{
+  position:absolute;left:14px;bottom:14px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  border-radius:12px;padding:.5rem .85rem;font-size:.8rem;color:var(--ink-2);
+  box-shadow:0 4px 14px rgba(0,0,0,.12);
+  display:flex;align-items:center;gap:.4rem;
+}
+.fig-badge b{color:var(--main);}
+
+/* Sections */
+section{padding:clamp(2.6rem,6vw,4.4rem) 0;}
+.section-head{max-width:46em;margin-bottom:2.1rem;}
+.section-head h2{font-size:clamp(1.45rem,3vw,2.05rem);}
+.section-head p{color:var(--ink-2);margin:0;}
+.tag-line{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;
+  color:var(--accent);margin-bottom:.6rem;text-transform:uppercase;
+}
+.bg-alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+/* Grid cards */
+.grid{display:grid;gap:1.3rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#f7d2d4;}
+.card h3{font-size:1.1rem;margin-bottom:.5rem;}
+.card p{color:var(--ink-2);font-size:.93rem;margin:0;}
+.card .ico{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:var(--main-soft);color:var(--main-dark);font-size:1.25rem;font-weight:700;
+  margin-bottom:.9rem;
+}
+
+/* Showcase / filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.42rem 1rem;font-size:.88rem;
+  transition:all .2s ease;
+}
+.chip:hover{border-color:var(--main);color:var(--main-dark);}
+.chip.is-active{background:var(--main);border-color:var(--main);color:#fff;box-shadow:0 6px 16px rgba(229,72,77,.28);}
+.chip:focus-visible{outline:3px solid #ffc9cb;outline-offset:2px;}
+.show-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+.show-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.show-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.show-card .thumb{position:relative;overflow:hidden;}
+.show-card img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s ease;}
+.show-card:hover img{transform:scale(1.06);}
+.show-card .tag{
+  position:absolute;top:10px;left:10px;background:rgba(31,35,40,.72);color:#fff;
+  font-size:.74rem;padding:.2rem .6rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.show-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.show-body h3{font-size:1rem;margin:0;}
+.show-body p{font-size:.88rem;color:var(--ink-2);margin:0;}
+.show-meta{display:flex;align-items:center;gap:.7rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line);}
+.like-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.3rem .78rem;font-size:.83rem;color:var(--ink-2);
+  display:inline-flex;align-items:center;gap:.32rem;transition:all .2s ease;
+}
+.like-btn:hover{border-color:var(--main);color:var(--main-dark);}
+.like-btn.is-liked{background:var(--main-soft);border-color:#f3c3c5;color:var(--main-dark);font-weight:600;}
+.like-btn:focus-visible{outline:3px solid #ffc9cb;outline-offset:2px;}
+.copy-btn{
+  border:none;background:transparent;font-size:.83rem;color:var(--ink-3);
+  display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .4rem;border-radius:8px;
+  transition:color .2s ease,background .2s ease;
+}
+.copy-btn:hover{color:var(--accent);background:#eef5f4;}
+.empty-tip{color:var(--ink-3);font-size:.92rem;padding:1.4rem 0;display:none;}
+.empty-tip.is-show{display:block;}
+
+/* Search */
+.search-wrap{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.search-wrap input{
+  flex:1 1 260px;border:1px solid var(--line);border-radius:12px;
+  padding:.68rem 1rem;font-size:.94rem;background:#fff;color:var(--ink);
+  font-family:inherit;transition:border-color .2s ease,box-shadow .2s ease;
+}
+.search-wrap input:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px rgba(229,72,77,.14);}
+.search-hint{font-size:.85rem;color:var(--ink-3);margin:0 0 1rem;}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step;}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.6rem 1.2rem 1.2rem;box-shadow:var(--shadow);
+  transition:border-color .2s ease,transform .2s ease;
+}
+.step:hover{border-color:#f7d2d4;transform:translateY(-4px);}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  position:absolute;top:-16px;left:1.1rem;
+  background:linear-gradient(135deg,var(--main),var(--main-dark));color:#fff;
+  font-size:.82rem;font-weight:700;padding:.18rem .62rem;border-radius:999px;
+  box-shadow:0 6px 14px rgba(229,72,77,.3);
+}
+.step h3{font-size:1rem;margin:.4rem 0 .45rem;}
+.step p{font-size:.88rem;color:var(--ink-2);margin:0;}
+
+/* News list */
+.news-list{display:grid;gap:1rem;}
+.news-item{
+  display:grid;grid-template-columns:96px 1fr;gap:1.1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem;box-shadow:var(--shadow);transition:border-color .2s ease,transform .2s ease;
+}
+.news-item:hover{border-color:#f7d2d4;transform:translateX(4px);}
+.news-date{
+  background:var(--main-soft);color:var(--main-dark);border-radius:12px;
+  text-align:center;padding:.5rem 0;font-weight:700;font-size:.86rem;
+  border:1px solid #fad3d4;
+}
+.news-date span{display:block;font-size:.72rem;font-weight:500;color:var(--ink-3);}
+.news-item h3{font-size:1rem;margin:0 0 .28rem;}
+.news-item p{font-size:.87rem;color:var(--ink-2);margin:0;}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;}
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:none;
+  padding:1.05rem 1.2rem;font-size:.98rem;font-weight:600;color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.faq-q:hover{color:var(--main-dark);}
+.faq-q:focus-visible{outline:3px solid #ffc9cb;outline-offset:-3px;}
+.faq-q .plus{
+  width:22px;height:22px;flex:none;border-radius:50%;
+  background:var(--main-soft);color:var(--main-dark);
+  display:grid;place-items:center;font-size:1rem;line-height:1;
+  transition:transform .25s ease;
+}
+.faq-item.is-open .plus{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.2rem;
+}
+.faq-item.is-open .faq-a{padding-bottom:1.05rem;}
+.faq-a p{margin:0;font-size:.9rem;color:var(--ink-2);}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(135deg,#23181a,#3a1d20 45%,#1f2328);
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,5vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.8rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band h2{font-size:clamp(1.4rem,2.8vw,2rem);color:#fff;margin-bottom:.6rem;}
+.cta-band p{color:#d5d9dd;margin:0 0 1.2rem;font-size:.95rem;}
+.cta-band .btn-primary{box-shadow:0 8px 22px rgba(229,72,77,.45);}
+.cta-mini{display:grid;gap:.6rem;}
+.cta-mini li{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;padding:.65rem .9rem;font-size:.86rem;color:#eef1f3;
+  display:flex;align-items:center;gap:.55rem;
+}
+.cta-mini li b{color:#ff9ea1;}
+
+/* Footer */
+footer{background:#1f2328;color:#c3c9cf;padding:clamp(2.2rem,5vw,3.2rem) 0 1.4rem;margin-top:2rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;padding-bottom:1.6rem;border-bottom:1px solid rgba(255,255,255,.12);}
+.foot-brand .logo{color:#fff;margin-bottom:.7rem;}
+.foot-brand .logo span{color:#ff8b8f;}
+.foot-brand p{font-size:.86rem;color:#9aa3ab;margin:0;max-width:24em;}
+.foot-col h4{color:#fff;font-size:.92rem;margin:0 0 .7rem;letter-spacing:.04em;}
+.foot-col a{font-size:.86rem;color:#9aa3ab;display:block;padding:.22rem 0;transition:color .2s ease;}
+.foot-col a:hover{color:#ff8b8f;}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;padding-top:1.2rem;font-size:.8rem;color:#7f878e;}
+.foot-bottom a{color:#9aa3ab;}
+.foot-bottom a:hover{color:#ff8b8f;}
+
+/* Toast & back to top */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:rgba(31,35,40,.92);color:#fff;font-size:.86rem;
+  padding:.62rem 1.1rem;border-radius:999px;opacity:0;pointer-events:none;
+  transition:opacity .28s ease,transform .28s ease;z-index:99;
+  box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:18px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--main-dark);
+  font-size:1.1rem;box-shadow:var(--shadow-lg);z-index:80;
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .25s ease,transform .25s ease,visibility .25s;
+}
+.to-top.is-show{opacity:1;visibility:visible;transform:translateY(0);}
+.to-top:hover{background:var(--main-soft);}
+.to-top:focus-visible{outline:3px solid #ffc9cb;outline-offset:2px;}
+
+/* Responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .show-grid{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .cta-band{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex;}
+  .nav-links{
+    position:absolute;top:68px;left:0;right:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:0;
+    padding:.4rem 4%;
+    max-height:0;overflow:hidden;opacity:0;
+    transition:max-height .3s ease,opacity .25s ease;
+    box-shadow:0 12px 26px rgba(31,35,40,.1);
+  }
+  .nav-links.is-open{max-height:340px;opacity:1;padding:.6rem 4% 1rem;}
+  .nav-links a{padding:.72rem 0;border-bottom:1px solid var(--line);}
+  .nav-links a::after{display:none;}
+  .nav-cta{margin-top:.8rem;}
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-figure{order:-1;}
+  .grid-3,.grid-2,.show-grid{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .news-item{grid-template-columns:1fr;gap:.7rem;}
+  .news-date{display:flex;gap:.5rem;align-items:baseline;justify-content:center;padding:.35rem 0;}
+  .hero-stats{gap:1.1rem;}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:1.2rem;}
+}
+@media (max-width:420px){
+  .foot-grid{grid-template-columns:1fr;}
+  .hero-actions .btn{width:100%;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="西瓜ai漫剧首页">
+      <span class="dot" aria-hidden="true"></span>
+      西瓜<span>ai</span>漫剧
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">
+      <span></span>
+    </button>
+    <nav id="navLinks" class="nav-links" aria-label="主导航">
+      <a href="#capability">核心能力</a>
+      <a href="#showcase">作品展示</a>
+      <a href="#workflow">制作流程</a>
+      <a href="#news">行业动态</a>
+      <a href="#faq">常见问题</a>
+      <button class="nav-cta" id="ctaTop" type="button">免费体验</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i>AI 动态漫画 · 一站式成片</span>
+        <h1>西瓜ai漫剧，让<em>动态漫画</em>制作快人一步</h1>
+        <p class="lead">
+          西瓜ai漫剧把脚本拆解、分镜生成、角色配音、口型同步与字幕排版收进同一条工作流。
+          输入一段故事梗概，系统自动完成画面节奏与镜头运动，创作者只需挑选与微调，即可输出可直接发布的横竖屏漫剧成片。
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" id="heroCta">开始生成漫剧</button>
+          <a class="btn btn-ghost" href="#showcase">查看样片案例</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>4.2 万+</strong><span>累计生成集数</span></div>
+          <div><strong>186 种</strong><span>音色与情绪库</span></div>
+          <div><strong>92%</strong><span>首版可用率</span></div>
+          <div><strong>3.8 分钟</strong><span>单集平均出片</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?auto=format&fit=crop&w=900&q=70"
+             alt="西瓜ai漫剧工作台中的动态漫画分镜与角色口型同步画面" loading="lazy" width="900" height="675">
+        <figcaption class="fig-badge">分镜智能排布 · <b>口型自动对齐</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="capability" class="bg-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-line">Capability</span>
+        <h2>西瓜ai漫剧的四项核心能力</h2>
+        <p>从故事文本到可视化成片，西瓜ai漫剧把传统动画制作中耗时最长的环节交给模型，把判断与审美留给人。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">镜</div>
+          <h3>智能分镜生成</h3>
+          <p>解析剧本情绪与对话密度，自动切分镜头长短、景别与运镜方向，避免画面单调，并给出可替换的备选分镜方案。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">声</div>
+          <h3>多角色配音引擎</h3>
+          <p>按角色设定匹配音色，支持语速、停顿、气声与情绪强度调节，一段对白可一键切换不同配音版本用于比对。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">唇</div>
+          <h3>口型同步与表情驱动</h3>
+          <p>配音完成后自动驱动角色口型与眉眼动作，转场时保留呼吸与微表情，让静态立绘具备连贯的表演感。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">版</div>
+          <h3>横竖屏自适应排版</h3>
+          <p>同一套素材可同时导出 16:9 与 9:16 两种比例，字幕安全区、气泡位置与镜头裁切自动适配。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">批</div>
+          <h3>批量队列与素材复用</h3>
+          <p>角色设定、场景与音色可保存为项目资产，后续剧集直接继承，连载更新时只需替换脚本即可续产。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">检</div>
+          <h3>成片质检与水印交付</h3>
+          <p>导出前自动检查字幕错位、音画偏移与画面空缺，支持添加分集片头、结尾卡与品牌角标。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-line">Showcase</span>
+        <h2>不同题材的西瓜ai漫剧成片展示</h2>
+        <p>下方案例均为平台内真实工作流生成，覆盖都市、奇幻、悬疑与校园等常见漫剧赛道。点击标签可筛选，点按点赞与复制链接查看交互反馈。</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="按题材筛选作品">
+        <button class="chip is-active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="urban" type="button">都市</button>
+        <button class="chip" data-filter="fantasy" type="button">奇幻</button>
+        <button class="chip" data-filter="suspense" type="button">悬疑</button>
+        <button class="chip" data-filter="campus" type="button">校园</button>
+      </div>
+
+      <div class="show-grid" id="showGrid">
+
+        <article class="show-card" data-cat="urban" data-title="加班到凌晨的电梯">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=70"
+                 alt="都市题材AI漫剧《加班到凌晨的电梯》夜景分镜画面" loading="lazy" width="700" height="437">
+            <span class="tag">都市</span>
+          </div>
+          <div class="show-body">
+            <h3>加班到凌晨的电梯</h3>
+            <p>十二集短篇，讲述普通职员在封闭电梯里与陌生人交换人生。西瓜ai漫剧用冷调夜景与慢推镜头完成情绪递进。</p>
+            <div class="show-meta">
+              <button class="like-btn" type="button" data-likes="1284"><span aria-hidden="true">♥</span><b>1284</b></button>
+              <button class="copy-btn" type="button" data-link="https://www.xigua-ai-manju.com/showcase/elevator">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-cat="fantasy" data-title="雾港的守灯人">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=700&q=70"
+                 alt="奇幻题材AI漫剧《雾港的守灯人》灯塔与海雾场景图" loading="lazy" width="700" height="437">
+            <span class="tag">奇幻</span>
+          </div>
+          <div class="show-body">
+            <h3>雾港的守灯人</h3>
+            <p>海雾漫城的奇幻设定，角色带有鳞片与光纹细节。系统自动生成闪烁光效与风浪声场，口型与潮汐音精准咬合。</p>
+            <div class="show-meta">
+              <button class="like-btn" type="button" data-likes="2168"><span aria-hidden="true">♥</span><b>2168</b></button>
+              <button class="copy-btn" type="button" data-link="https://www.xigua-ai-manju.com/showcase/lighthouse">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-cat="suspense" data-title="第七号证物袋">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1509023464722-18d996393ca8?auto=format&fit=crop&w=700&q=70"
+                 alt="悬疑题材AI漫剧《第七号证物袋》暗调档案室分镜" loading="lazy" width="700" height="437">
+            <span class="tag">悬疑</span>
+          </div>
+          <div class="show-body">
+            <h3>第七号证物袋</h3>
+            <p>推理向漫剧，台词信息量高。西瓜ai漫剧的低语配音与快速切镜让关键线索在 15 秒内被观众记住。</p>
+            <div class="show-meta">
+              <button class="like-btn" type="button" data-likes="953"><span aria-hidden="true">♥</span><b>953</b></button>
+              <button class="copy-btn" type="button" data-link="https://www.xigua-ai-manju.com/showcase/evidence">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-cat="campus" data-title="走廊尽头的社团">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=700&q=70"
+                 alt="校园题材AI漫剧《走廊尽头的社团》教室放学场景" loading="lazy" width="700" height="437">
+            <span class="tag">校园</span>
+          </div>
+          <div class="show-body">
+            <h3>走廊尽头的社团</h3>
+            <p>日常群像题材，多角色同框对话。批量配音与自动口型对齐让六人对话场景在两小时内完成成片。</p>
+            <div class="show-meta">
+              <button class="like-btn" type="button" data-likes="1476"><span aria-hidden="true">♥</span><b>1476</b></button>
+              <button class="copy-btn" type="button" data-link="https://www.xigua-ai-manju.com/showcase/club">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-cat="urban" data-title="外卖箱里的春天">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=70"
+                 alt="都市题材AI漫剧《外卖箱里的春天》街道夜色画面" loading="lazy" width="700" height="437">
+            <span class="tag">都市</span>
+          </div>
+          <div class="show-body">
+            <h3>外卖箱里的春天</h3>
+            <p>温暖写实路线，采用手绘质感画面叠加轻微推镜。字幕条自动避让下方气窗区域，竖屏观看体验更好。</p>
+            <div class="show-meta">
+              <button class="like-btn" type="button" data-likes="1102"><span aria-hidden="true">♥</span><b>1102</b></button>
+              <button class="copy-btn" type="button" data-link="https://www.xigua-ai-manju.com/showcase/spring">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-cat="fantasy" data-title="云上铸剑师">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=700&q=70"
+                 alt="奇幻题材AI漫剧《云上铸剑师》云海与浮岛场景" loading="lazy" width="700" height="437">
+            <span class="tag">奇幻</span>
+          </div>
+          <div class="show-body">
+            <h3>云上铸剑师</h3>
+            <p>大景别奇幻场景，系统自动补全云雾动态与金属高光。分镜节奏由脚本情绪值驱动，打斗段平均镜长缩短至 1.2 秒。</p>
+            <div class="show-meta">
+              <button class="like-btn" type="button" data-likes="1805"><span aria-hidden="true">♥</span><b>1805</b></button>
+              <button class="copy-btn" type="button" data-link="https://www.xigua-ai-manju.com/showcase/smith">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的西瓜ai漫剧案例，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <section id="workflow" class="bg-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-line">Workflow</span>
+        <h2>从一段文字到一集成片</h2>
+        <p>西瓜ai漫剧把制作拆成四个可回溯的步骤，每一步都能单独重做，避免整集返工。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>导入脚本</h3>
+          <p>支持粘贴文本、上传 Word 或导入分镜表，系统自动识别角色、场景与情绪标注。</p>
+        </article>
+        <article class="step">
+          <h3>生成分镜</h3>
+          <p>模型输出镜头序列与运镜建议，可逐个替换画面、调整停留时长与转场方式。</p>
+        </article>
+        <article class="step">
+          <h3>配置配音</h3>
+          <p>为每个角色绑定音色与情绪曲线，试听无误后一键批量渲染整集对白。</p>
+        </article>
+        <article class="step">
+          <h3>导出成片</h3>
+          <p>选择横屏或竖屏模板，添加片头片尾与角标，导出高清文件或直接发布。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-line">Insights</span>
+        <h2>西瓜ai漫剧动态与漫剧内容观察</h2>
+        <p>关注动态漫画创作趋势、平台玩法与工具更新，帮助创作者更快找到适合自己的表达方式。</p>
+      </div>
+
+      <div class="search-wrap">
+        <label class="sr-only" for="newsSearch">搜索动态与案例</label>
+        <input id="newsSearch" type="search" placeholder="搜索关键词，例如：配音、竖屏、分镜" autocomplete="off">
+      </div>
+      <p class="search-hint" id="searchHint">输入关键词可实时筛选下方内容。</p>
+
+      <div class="news-list" id="newsList">
+        <article class="news-item" data-keywords="配音 音色 情绪 口型">
+          <div class="news-date">12/18<span>2026</span></div>
+          <div>
+            <h3>多角色配音是漫剧差异化的关键</h3>
+            <p>同一句台词用不同音色与停顿处理，观众对角色的第一印象会明显改变。西瓜ai漫剧新增情绪曲线编辑器，可逐句调整语速与呼吸位置。</p>
+          </div>
+        </article>
+        <article class="news-item" data-keywords="竖屏 排版 字幕 发布">
+          <div class="news-date">12/09<span>2026</span></div>
+          <div>
+            <h3>竖屏漫剧的字幕安全区该怎么留</h3>
+            <p>竖屏观看时底部容易被界面遮挡，西瓜ai漫剧的排版引擎会自动下移角色头部、上抬字幕条，并在侧边预留交互区。</p>
+          </div>
+        </article>
+        <article class="news-item" data-keywords="分镜 运镜 节奏 打斗">
+          <div class="news-date">11/27<span>2026</span></div>
+          <div>
+            <h3>用镜长控制情绪：快切与长镜的用法</h3>
+            <p>对白段落适合中长镜，打斗段落则依赖短镜叠加方向变化。平台会依据脚本情绪值给出默认镜长区间，减少手动调整。</p>
+          </div>
+        </article>
+        <article class="news-item" data-keywords="批量 连载 素材 复用">
+          <div class="news-date">11/15<span>2026</span></div>
+          <div>
+            <h3>连载漫剧如何保持角色一致性</h3>
+            <p>把角色立绘、服装与常用场景保存为项目资产，后续剧集直接继承，瓜ai漫剧的资产继承机制让长篇连载的画面风格更稳定。</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="newsEmpty">没有匹配的内容，请更换关键词。</p>
+    </div>
+  </section>
+
+  <section id="faq" class="bg-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-line">FAQ</span>
+        <h2>关于西瓜ai漫剧的常见问题</h2>
+        <p>以下问题来自创作者的真实咨询，点击问题可展开解答。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <article class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            西瓜ai漫剧支持一次生成多少集？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>单次任务最多可处理一整季共 20 集的脚本，系统按集排队渲染。若素材较大，建议按 5 集为一个批次提交，以便及时调整角色设定。</p></div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            生成的画面可以换成自己的素材吗？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>可以。在分镜阶段即可上传自有立绘或场景图替换模型输出，替换后口型与字幕会自动重新对齐，无需手动改时间轴。</p></div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            配音能否导出独立音轨做二次剪辑？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>支持。成片导出时可勾选分轨输出，角色对白、环境音效与背景音乐将分别导出，方便在外部剪辑软件中继续处理。</p></div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            新手不懂分镜术语能直接用吗？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>完全可以。默认模式只提供“替换画面”“调快这一镜”“换一种情绪”等自然语言操作，进阶模式才展示景别与运镜的专业参数。</p></div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            西瓜ai漫剧的成片有哪些输出规格？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>提供 1080P 与 2K 两档清晰度，比例覆盖 16:9、9:16 与 1:1，帧率可选 24 或 30 帧，满足长视频平台与短视频平台的不同要求。</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>现在就开始你的第一集西瓜ai漫剧</h2>
+          <p>注册即可获得三次免费成片额度，含全套分镜、配音与口型同步能力，无需下载任何软件。</p>
+          <button class="btn btn-primary" type="button" id="ctaBottom">免费领取体验额度</button>
+        </div>
+        <ul class="cta-mini">
+          <li><b>01</b> 浏览器端完成全部制作，跨设备同步进度</li>
+          <li><b>02</b> 项目资产可长期保存，续集直接继承</li>
+          <li><b>03</b> 导出无强制水印，支持商用授权</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="dot" aria-hidden="true"></span>西瓜<span>ai</span>漫剧</div>
+        <p>面向创作者的 AI 动态漫画生产平台，让故事以更快的速度拥有画面与声音。</p>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="#capability">智能分镜</a>
+        <a href="#capability">配音引擎</a>
+        <a href="#workflow">制作流程</a>
+        <a href="#showcase">成片展示</a>
+      </div>
+      <div class="foot-col">
+        <h4>内容</h4>
+        <a href="#news">行业动态</a>
+        <a href="#showcase">案例库</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h4>联系我们</h4>
+        <a href="#top">合作咨询</a>
+        <a href="#top">创作者社群</a>
+        <a href="#top">授权说明</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 西瓜ai漫剧 · 保留所有权利</span>
+      <span>关键词：西瓜ai漫剧 · AI动态漫画 · 漫剧配音 · 智能分镜</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-show'); }, 1900);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!open));
+    navLinks.classList.toggle('is-open', !open);
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navToggle.setAttribute('aria-expanded','false');
+      navLinks.classList.remove('is-open');
+    }
+  });
+
+  /* 作品标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#showGrid .show-card');
+  var emptyTip = document.getElementById('emptyTip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); c.setAttribute('aria-selected','false'); });
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-selected','true');
+      var f = chip.getAttribute('data-filter');
+      var visible = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.style.display = match ? '' : 'none';
+        if(match) visible++;
+      });
+      emptyTip.classList.toggle('is-show', visible === 0);
+    });
+  });
+
+  /* 点赞数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('is-liked');
+      var numEl = btn.querySelector('b');
+      var base = parseInt(btn.getAttribute('data-likes'), 10);
+      var n = liked ? base + 1 : base;
+      numEl.textContent = n;
+      btn.setAttribute('data-likes', liked ? n : base);
+      if(liked){ toast('已为这集西瓜ai漫剧点赞'); }
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var link = btn.getAttribute('data-link');
+      function done(){
+        btn.textContent = '已复制';
+        toast('链接已复制，可分享给朋友');
+        setTimeout(function(){ btn.textContent = '复制链接'; }, 1600);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = link;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch(e){}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+
+  /* 动态搜索过滤 */
+  var input = document.getElementById('newsSearch');
+  var newsItems = document.querySelectorAll('#newsList .news-item');
+  var newsEmpty = document.getElementById('newsEmpty');
+  var hint = document.getElementById('searchHint');
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase();
+    var count = 0;
+    newsItems.forEach(function(item){
+      var text = (item.textContent + ' ' + item.getAttribute('data-keywords')).toLowerCase();
+      var ok = !q || text.indexOf(q) !== -1;
+      item.style.display = ok ? '' : 'none';
+      if(ok) count++;
+    });
+    newsEmpty.classList.toggle('is-show', count === 0);
+    hint.textContent = q ? ('与“' + input.value.trim() + '”相关的西瓜ai漫剧内容共 ' + count + ' 条') : '输入关键词可实时筛选下方内容。';
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var panel = q.nextElementSibling;
+      var open = item.classList.toggle('is-open');
+      q.setAttribute('aria-expanded', String(open));
+      if(open){
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      } else {
+        panel.style.maxHeight = '0px';
+      }
+    });
+  });
+
+  /* CTA 反馈 */
+  ['ctaTop','heroCta','ctaBottom'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener('click', function(){
+      toast('体验申请已记录，首集西瓜ai漫剧额度已为你预留');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('is-show', window.scrollY > 520);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
